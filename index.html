@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <link rel="icon" href="img/clock.jpeg" type="image/x-icon">
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .title {
+      color: aquamarine;
+      text-align: center;
+      margin-bottom: 20px;
+      margin-top: -256px;
+
+    }
+
+
+    .title h2 {
+      color: aquamarine;
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .title h3 {
+      color: aquamarine;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .one {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .box {
+      height: 170px;
+      width: 170px;
+      border-radius: 30%;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    h1 {
+      font-size: 120px;
+      color: aquamarine;
+      margin: 0;
+    }
+
+    .colon {
+      background: none;
+      font-size: 120px;
+      color: aquamarine;
+      display: flex;
+      align-items: center;
+    }
+
+    .ampm {
+      font-size: 40px;
+      color: aquamarine;
+      margin-left: 15px;
+    }
+
+    @media (max-width: 786px) {
+      .one {
+        gap: 4vw;
+      }
+
+      .box {
+        height: 15vw;
+        width: 15vw;
+        min-height: 60px;
+        min-width: 60px;
+        max-height: 120px;
+        max-width: 120px;
+      }
+
+      h1,
+      .colon {
+        font-size: 8vw;
+      }
+
+      .ampm {
+        font-size: 4vw;
+      }
+
+      .title h2 {
+        font-size: 6vw;
+      }
+
+      .title h3 {
+        font-size: 4vw;
+      }
+      footer p{
+            font-size: 10px;
+      }
+      
+    }
+
+    footer {
+      background: #111;
+      color: aquamarine;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="title">
+      <h2>Welcome To Time Zone</h2>
+      <h3>With Mahendra Shah</h3>
+    </div>
+  </nav>
+
+  <div class="one">
+    <div class="box">
+      <h1 id="h1">0</h1>
+    </div>
+    <div class="box">
+      <h1 id="h2">0</h1>
+    </div>
+    <div class="colon">:</div>
+    <div class="box">
+      <h1 id="m1">0</h1>
+    </div>
+    <div class="box">
+      <h1 id="m2">0</h1>
+    </div>
+    <div class="colon">:</div>
+    <div class="box">
+      <h1 id="s1">0</h1>
+    </div>
+    <div class="box">
+      <h1 id="s2">0</h1>
+    </div>
+    <div class="ampm" id="ampm">AM</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+      let hour24 = now.getHours(); // 0-23
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+
+      // Convert to 12-hour format
+      let isPM = hour24 >= 12;
+      let hour12 = hour24 % 12;
+      if (hour12 === 0) hour12 = 12;
+      let h = hour12.toString().padStart(2, '0');
+
+      // Set digits to boxes
+      document.getElementById("h1").innerText = h[0];
+      document.getElementById("h2").innerText = h[1];
+      document.getElementById("m1").innerText = m[0];
+      document.getElementById("m2").innerText = m[1];
+      document.getElementById("s1").innerText = s[0];
+      document.getElementById("s2").innerText = s[1];
+
+      // AM/PM text
+      document.getElementById("ampm").innerText = isPM ? "PM" : "AM";
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+  <footer>
+ <p>© 2025 Mahendra Shah - All Rights Reserved<br>This clock was made for learning purposes</p>
+
+  </footer>
+</body>
+
+</html>
